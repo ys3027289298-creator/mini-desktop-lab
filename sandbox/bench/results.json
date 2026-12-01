@@ -1,0 +1,246 @@
+{
+  "generatedAt": "2026-12-01T18:52:19.223Z",
+  "environment": {
+    "node": "v18.19.1",
+    "platform": "linux",
+    "arch": "x64",
+    "cpus": 16,
+    "host": "zz"
+  },
+  "numbers": {
+    "prefixDepth": {
+      "value": 3,
+      "convention": "相对 userData 锚点 <userData>/plugins/<pluginId>/<area> 的段数；绝对段数随平台/用户名变化，不作约定",
+      "modelChoice": {
+        "depth": 3,
+        "prefix": "<userData>/plugins/<pluginId>/data",
+        "blast": 10,
+        "maxBlast": 16
+      },
+      "perturbation": {
+        "depths": {
+          "low": 3,
+          "base": 3,
+          "high": 3
+        },
+        "stable": true
+      },
+      "scaledTreeDecisions": {
+        "scale0.8": 3,
+        "scale1": 3,
+        "scale1.2": 3
+      },
+      "blastCalibration": [
+        {
+          "depth": 0,
+          "modelBlast": 944,
+          "measuredBlast": 946,
+          "errorPct": 0.2
+        },
+        {
+          "depth": 1,
+          "modelBlast": 936,
+          "measuredBlast": 938,
+          "errorPct": 0.2
+        },
+        {
+          "depth": 2,
+          "modelBlast": 38,
+          "measuredBlast": 40,
+          "errorPct": 5
+        },
+        {
+          "depth": 3,
+          "modelBlast": 10,
+          "measuredBlast": 10,
+          "errorPct": 0
+        },
+        {
+          "depth": 4,
+          "modelBlast": 3,
+          "measuredBlast": 3,
+          "errorPct": 0
+        }
+      ]
+    },
+    "ruleBound": {
+      "value": 300,
+      "maintenanceFormula": {
+        "maxPlugins": 42,
+        "rulesPerPlugin": 7,
+        "raw": 294,
+        "value": 300
+      },
+      "latencyFormula": {
+        "slaBudgetNs": 35000,
+        "resolvedFloorContextNs": 8990.8,
+        "fittedScan": {
+          "interceptNs": 13415.2,
+          "slopeNsPerRule": 69.56
+        },
+        "fittedSet": {
+          "interceptNs": 13005.2,
+          "slopeNsPerRule": -1.825
+        },
+        "rStar": 310,
+        "crossCheckErrorPct": 3.2
+      },
+      "scanFitAt300": {
+        "measuredMedianNs": 33799.6,
+        "predictedMedianNs": 34284.2,
+        "errorPct": 1.4
+      },
+      "sweep": [
+        {
+          "k": 1,
+          "scanMeanNs": 11728.4,
+          "scanMedianNs": 11222.5,
+          "setMeanNs": 13202.8,
+          "setMedianNs": 12766.9
+        },
+        {
+          "k": 7,
+          "scanMeanNs": 23359.8,
+          "scanMedianNs": 20577.7,
+          "setMeanNs": 15451.7,
+          "setMedianNs": 14382.5
+        },
+        {
+          "k": 24,
+          "scanMeanNs": 15625.9,
+          "scanMedianNs": 14914.4,
+          "setMeanNs": 13761.4,
+          "setMedianNs": 12985.6
+        },
+        {
+          "k": 60,
+          "scanMeanNs": 15876.9,
+          "scanMedianNs": 15608.1,
+          "setMeanNs": 12536,
+          "setMedianNs": 12256.1
+        },
+        {
+          "k": 120,
+          "scanMeanNs": 20382,
+          "scanMedianNs": 19924.6,
+          "setMeanNs": 12492.8,
+          "setMedianNs": 12215
+        },
+        {
+          "k": 240,
+          "scanMeanNs": 30434.2,
+          "scanMedianNs": 29091.5,
+          "setMeanNs": 12941.6,
+          "setMedianNs": 12506.1
+        },
+        {
+          "k": 300,
+          "scanMeanNs": 34130.1,
+          "scanMedianNs": 33799.6,
+          "setMeanNs": 12561.8,
+          "setMedianNs": 12212.4
+        },
+        {
+          "k": 480,
+          "scanMeanNs": 47098.2,
+          "scanMedianNs": 46462,
+          "setMeanNs": 12629.4,
+          "setMedianNs": 12284.8
+        },
+        {
+          "k": 600,
+          "scanMeanNs": 57687.9,
+          "scanMedianNs": 56576.2,
+          "setMeanNs": 12336.5,
+          "setMedianNs": 12094.4
+        }
+      ]
+    }
+  },
+  "calibration": {
+    "depthWithinTolerance": true,
+    "ruleBoundWithinTolerance": true,
+    "setWidthDriftPct": 5.3
+  },
+  "correctness": {
+    "symlinkEscapeBlocked": {
+      "scan": "outside_root",
+      "set": "outside_root",
+      "resolvedTo": "/tmp/pathacl-bench-q7JZH3/outside/secret.txt"
+    },
+    "internalLinkAllowed": true,
+    "engineEquivalence": true,
+    "requestCount": 172,
+    "repeatStable": true,
+    "shuffle": [
+      {
+        "seed": 1,
+        "stable": true,
+        "fingerprint": "fnv1a-bdd0c9e3-294"
+      },
+      {
+        "seed": 2,
+        "stable": true,
+        "fingerprint": "fnv1a-bdd0c9e3-294"
+      },
+      {
+        "seed": 3,
+        "stable": true,
+        "fingerprint": "fnv1a-bdd0c9e3-294"
+      }
+    ],
+    "shuffleStable": true,
+    "fingerprint": "fnv1a-bdd0c9e3-294",
+    "caseFold": {
+      "lexical": {
+        "insensitiveLower": true,
+        "insensitiveMixed": true,
+        "sensitiveLowerDenied": true,
+        "preFoldedRootSameVerdict": true,
+        "scanSetEquivalent": true
+      },
+      "localTmpfs": {
+        "caseSensitive": true
+      },
+      "drvfs": {
+        "available": true,
+        "insensitiveAllows": true,
+        "sensitiveDenies": true
+      }
+    }
+  },
+  "timing": {
+    "headlineWidth300": {
+      "medianSpeedup": 2.77,
+      "meanSpeedup": 2.72,
+      "note": "realpath 是两引擎共同的不可消除地板（本机深路径约 9–12µs）；匹配部分 A 随 k 线性增长（拟合斜率见 ruleBound.latencyFormula.fittedScan），B 与 k 无关（斜率≈0）"
+    },
+    "groupedCatalog": {
+      "catalogRules": 294,
+      "bucketMaxWidth": 3,
+      "resolveCompareNsPerOp": 11558.2,
+      "resolveCompareMedianNsPerOp": 11272.3,
+      "canonicalSetNsPerOp": 12537.8,
+      "canonicalSetMedianNsPerOp": 12280.5,
+      "note": "按插件+能力分桶后桶宽 ≤3，两种方式都贴近 realpath 地板，差异在测量噪声内；集合索引作为随清单增长的稳健选择"
+    }
+  },
+  "ranking": [
+    {
+      "strategy": "canonical-set",
+      "engine": "checkSet",
+      "workload": "同一规则集与请求；构造期规范化 Map + 祖先链精确查找；每次含 realpath",
+      "medianNsPerOp": 12212.4,
+      "meanNsPerOp": 12561.8
+    },
+    {
+      "strategy": "resolve-compare",
+      "engine": "checkScan",
+      "workload": "R=300 清单桶，50% 最晚命中 + 50% 深层越界；每次含 realpath 解析",
+      "medianNsPerOp": 33799.6,
+      "meanNsPerOp": 34130.1
+    }
+  ],
+  "selected": "canonical-set",
+  "ok": true
+}
