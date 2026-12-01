@@ -2,5 +2,8 @@
   "name": "mini-desktop-lab",
   "type": "module",
   "private": true,
-  "scripts": { "test": "node --test" }
+  "scripts": {
+    "test": "node --test",
+    "demo:tray-icons": "node tray/demo-icon-plan.mjs"
+  }
 }
