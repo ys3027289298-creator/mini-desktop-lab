@@ -1,0 +1,3 @@
+# signature
+
+`node --test` 跑自检。
