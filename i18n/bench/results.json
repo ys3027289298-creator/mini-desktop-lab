@@ -1,0 +1,564 @@
+{
+  "generatedBy": "i18n/bench/bench.mjs",
+  "node": "v18.19.1",
+  "localeScale": {
+    "locales": [
+      "zh-CN",
+      "en",
+      "de",
+      "fr",
+      "ar-SA"
+    ],
+    "keysPerLocale": 34,
+    "refs": 240
+  },
+  "scanner": {
+    "filesScanned": 6,
+    "tableSites": 34,
+    "translatedValues": 136,
+    "translationCallCount": 12,
+    "hardcodedCount": 6,
+    "dynamicCount": 6,
+    "hardcodedRatio": 0.15,
+    "dynamicShare": 0.1304,
+    "missRateEstimate": 0.1304,
+    "duplicateHardcodedCount": 3,
+    "missingKeys": [],
+    "unusedKeysCount": 22,
+    "hardcoded": [
+      {
+        "file": "src/main.mjs",
+        "line": 8,
+        "text": "欢迎使用迷你桌面",
+        "matchesTableValue": true,
+        "tableKey": "welcome"
+      },
+      {
+        "file": "src/ui/dialog.mjs",
+        "line": 11,
+        "text": "删除后不可恢复",
+        "matchesTableValue": true,
+        "tableKey": "delete_warning"
+      },
+      {
+        "file": "src/ui/dialog.mjs",
+        "line": 12,
+        "text": "确定要删除这篇文档吗？",
+        "matchesTableValue": false,
+        "tableKey": null
+      },
+      {
+        "file": "src/ui/list.mjs",
+        "line": 10,
+        "text": "加载失败，请重试",
+        "matchesTableValue": true,
+        "tableKey": "load_failed"
+      },
+      {
+        "file": "src/ui/toolbar.mjs",
+        "line": 17,
+        "text": "工具栏还在开发中",
+        "matchesTableValue": false,
+        "tableKey": null
+      },
+      {
+        "file": "src/ui/toolbar.mjs",
+        "line": 18,
+        "text": "新文档",
+        "matchesTableValue": false,
+        "tableKey": null
+      }
+    ],
+    "dynamic": [
+      {
+        "file": "src/main.mjs",
+        "line": 10,
+        "kind": "concat",
+        "text": "版本 v"
+      },
+      {
+        "file": "src/ui/dialog.mjs",
+        "line": 16,
+        "kind": "concat",
+        "text": "剩余 ⟨+⟩ 秒"
+      },
+      {
+        "file": "src/ui/dialog.mjs",
+        "line": 14,
+        "kind": "template",
+        "text": "删除「」？"
+      },
+      {
+        "file": "src/ui/list.mjs",
+        "line": 12,
+        "kind": "template",
+        "text": "第  /  页"
+      },
+      {
+        "file": "src/ui/toolbar.mjs",
+        "line": 15,
+        "kind": "concat",
+        "text": "已选 ⟨+⟩ 项"
+      },
+      {
+        "file": "src/ui/toolbar.mjs",
+        "line": 13,
+        "kind": "template",
+        "text": "共  条消息"
+      }
+    ]
+  },
+  "widthByLocale": {
+    "en": {
+      "all34Ratio": 1.452,
+      "button12Ratio": 1.335
+    },
+    "de": {
+      "all34Ratio": 2.068,
+      "button12Ratio": 2.04
+    },
+    "fr": {
+      "all34Ratio": 2.029,
+      "button12Ratio": 2.229
+    },
+    "ar-SA": {
+      "all34Ratio": 1.524,
+      "button12Ratio": 1.45
+    }
+  },
+  "audit": {
+    "en": {
+      "fixedZhTruncated": 7,
+      "adaptiveTruncated": 0,
+      "total": 12
+    },
+    "de": {
+      "fixedZhTruncated": 11,
+      "adaptiveTruncated": 0,
+      "total": 12
+    },
+    "fr": {
+      "fixedZhTruncated": 11,
+      "adaptiveTruncated": 0,
+      "total": 12
+    },
+    "ar-SA": {
+      "fixedZhTruncated": 7,
+      "adaptiveTruncated": 0,
+      "total": 12
+    }
+  },
+  "dateAnchors": {
+    "zhCN": "2026年12月2日",
+    "enUS": "December 2, 2026",
+    "deDE": "2. Dezember 2026",
+    "frFR": "2 décembre 2026",
+    "arSA": "٢ ديسمبر ٢٠٢٦",
+    "arSALatn": "2 ديسمبر 2026"
+  },
+  "iconChecks": {
+    "backAr": {
+      "icon": "back",
+      "directional": true,
+      "flip": true,
+      "transform": "scaleX(-1)"
+    },
+    "chevronLeftEn": {
+      "icon": "chevron-left",
+      "directional": true,
+      "flip": false,
+      "transform": "none"
+    },
+    "settingsAr": {
+      "icon": "settings",
+      "directional": false,
+      "flip": false,
+      "transform": "none"
+    },
+    "arrowRightAr": {
+      "icon": "arrow-right",
+      "directional": true,
+      "flip": true,
+      "transform": "scaleX(-1)"
+    }
+  },
+  "hotSwitch": {
+    "tOnlyMicro": {
+      "medianMs": 0.000548,
+      "p95Ms": 0.000832,
+      "minMs": 0.000496
+    },
+    "tRenderMs": 0.0003544373332212369,
+    "formulaSwitchMs": 0.08506495997309685,
+    "setLocaleSamples": [
+      {
+        "locale": "en",
+        "changed": true,
+        "ms": 0.3908
+      },
+      {
+        "locale": "zh-CN",
+        "changed": true,
+        "ms": 0.1115
+      },
+      {
+        "locale": "de",
+        "changed": true,
+        "ms": 0.1155
+      },
+      {
+        "locale": "zh-CN",
+        "changed": true,
+        "ms": 0.098
+      },
+      {
+        "locale": "fr",
+        "changed": true,
+        "ms": 0.2723
+      },
+      {
+        "locale": "zh-CN",
+        "changed": true,
+        "ms": 0.107
+      },
+      {
+        "locale": "ar-SA",
+        "changed": true,
+        "ms": 0.1003
+      },
+      {
+        "locale": "zh-CN",
+        "changed": true,
+        "ms": 0.096
+      },
+      {
+        "locale": "en",
+        "changed": true,
+        "ms": 0.1528
+      },
+      {
+        "locale": "zh-CN",
+        "changed": true,
+        "ms": 0.1811
+      }
+    ],
+    "setLocaleMedianMs": 0.1135,
+    "allTargetsUpdated": true
+  },
+  "strategyComparison": {
+    "avgBytesPerKey": {
+      "zh-CN": 11.44,
+      "en": 11.12,
+      "de": 15.15,
+      "fr": 14.97,
+      "ar-SA": 20.41
+    },
+    "comparison34": {
+      "rows": [
+        {
+          "id": "runtime-table",
+          "label": "A 运行时查表（全语言单包）",
+          "switchTimeMs": 0.08506495997309685,
+          "loadBytes": 5985
+        },
+        {
+          "id": "per-locale-build",
+          "label": "B 构建期每语言独立产物",
+          "switchTimeMs": 200.1169449599731,
+          "loadBytes": 1594
+        }
+      ],
+      "ranking": [
+        {
+          "id": "runtime-table",
+          "switchTimeMs": 0.08506495997309685,
+          "loadBytes": 5985,
+          "timeNorm": 0.0004250762472418882,
+          "sizeNorm": 1,
+          "score": 0.40025504574834514
+        },
+        {
+          "id": "per-locale-build",
+          "switchTimeMs": 200.1169449599731,
+          "loadBytes": 1594,
+          "timeNorm": 1,
+          "sizeNorm": 0.26633249791144525,
+          "score": 0.7065329991645781
+        }
+      ],
+      "runtime": {
+        "loadBytes": 5985,
+        "switchTimeMs": 0.08506495997309685
+      },
+      "perLocale": {
+        "loadBytes": 1594,
+        "avgArtifactBytes": 1397,
+        "totalAllArtifactsBytes": 6985,
+        "switchTimeMs": 200.1169449599731,
+        "worstLocale": "ar-SA",
+        "artifacts": {
+          "zh-CN": {
+            "locale": "zh-CN",
+            "artifactBytes": 1289,
+            "switchTimeMs": 200.1108449599731,
+            "components": {
+              "reloadOverheadMs": 200,
+              "loadParseMs": 0.02578,
+              "renderMs": 0.08506495997309685
+            }
+          },
+          "en": {
+            "locale": "en",
+            "artifactBytes": 1278,
+            "switchTimeMs": 200.1106249599731,
+            "components": {
+              "reloadOverheadMs": 200,
+              "loadParseMs": 0.025560000000000003,
+              "renderMs": 0.08506495997309685
+            }
+          },
+          "de": {
+            "locale": "de",
+            "artifactBytes": 1415,
+            "switchTimeMs": 200.1133649599731,
+            "components": {
+              "reloadOverheadMs": 200,
+              "loadParseMs": 0.028300000000000002,
+              "renderMs": 0.08506495997309685
+            }
+          },
+          "fr": {
+            "locale": "fr",
+            "artifactBytes": 1409,
+            "switchTimeMs": 200.1132449599731,
+            "components": {
+              "reloadOverheadMs": 200,
+              "loadParseMs": 0.028180000000000004,
+              "renderMs": 0.08506495997309685
+            }
+          },
+          "ar-SA": {
+            "locale": "ar-SA",
+            "artifactBytes": 1594,
+            "switchTimeMs": 200.1169449599731,
+            "components": {
+              "reloadOverheadMs": 200,
+              "loadParseMs": 0.031880000000000006,
+              "renderMs": 0.08506495997309685
+            }
+          }
+        }
+      }
+    },
+    "comparison120": {
+      "A_loadBytes": 12270,
+      "A_switchTimeMs": 0.0851,
+      "B_maxArtifactBytes": 3349,
+      "B_switchTimeMs": 200.15
+    },
+    "artifactLoad": [
+      {
+        "locale": "zh-CN",
+        "artifactBytes": 911,
+        "parseMedianMs": 0.01048
+      },
+      {
+        "locale": "en",
+        "artifactBytes": 897,
+        "parseMedianMs": 0.0087
+      },
+      {
+        "locale": "de",
+        "artifactBytes": 1034,
+        "parseMedianMs": 0.00932
+      },
+      {
+        "locale": "fr",
+        "artifactBytes": 1028,
+        "parseMedianMs": 0.00882
+      },
+      {
+        "locale": "ar-SA",
+        "artifactBytes": 1216,
+        "parseMedianMs": 0.0103
+      }
+    ],
+    "pickDefault": {
+      "picked": "runtime-table",
+      "feasible": [
+        "runtime-table"
+      ],
+      "budgets": {
+        "maxSwitchMs": 100,
+        "maxLoadBytes": 262144
+      },
+      "ranking": [
+        {
+          "id": "runtime-table",
+          "switchTimeMs": 0.08506495997309685,
+          "loadBytes": 5985,
+          "timeNorm": 1,
+          "sizeNorm": 1,
+          "score": 1
+        }
+      ],
+      "reason": "满足切换 ≤100ms 且加载体积 ≤262144B 的方案中得分最低"
+    },
+    "pickSizeFirst": {
+      "picked": "per-locale-build",
+      "feasible": [
+        "per-locale-build"
+      ],
+      "budgets": {
+        "maxSwitchMs": 1000,
+        "maxLoadBytes": 4000
+      },
+      "ranking": [
+        {
+          "id": "per-locale-build",
+          "switchTimeMs": 200.1169449599731,
+          "loadBytes": 1594,
+          "timeNorm": 1,
+          "sizeNorm": 1,
+          "score": 1
+        }
+      ],
+      "reason": "满足切换 ≤1000ms 且加载体积 ≤4000B 的方案中得分最低"
+    },
+    "frequency": {
+      "high": {
+        "strategy": "hot",
+        "totalSwitches": 7300,
+        "hotPerSwitchMs": 0.08506495997309685,
+        "hotTotalMs": 2400620.9742078036,
+        "restartTotalMs": 8760000,
+        "savingMs": 6359379.025792196,
+        "breakEvenSwitches": 2000,
+        "restartNotice": null,
+        "rationale": "周期内 7300 次切换的重启等待（8760000ms）已超过改造+重渲染成本（2400620.9742078036ms），热切换体验更优"
+      },
+      "low": {
+        "strategy": "restart",
+        "totalSwitches": 2,
+        "hotPerSwitchMs": 0.08506495997309685,
+        "hotTotalMs": 2400000.17012992,
+        "restartTotalMs": 2400,
+        "savingMs": 2397600.17012992,
+        "breakEvenSwitches": 2000,
+        "restartNotice": "语言已选择，重启应用后生效",
+        "rationale": "周期内仅 2 次切换，重启总成本（2400ms）低于一次性改造（2400000ms）；切换时提示重启生效即可"
+      }
+    }
+  },
+  "conclusions": {
+    "detection": {
+      "method": "静态词法扫描 + 翻译调用/表块交叉归类；动态拼接为结构性盲区",
+      "hardcodedRatio": 0.15,
+      "anchorHardcodedRatio": 0.15,
+      "relativeError": 0,
+      "within20pct": true,
+      "missRateEstimate": 0.1304
+    },
+    "hotSwitch": {
+      "trigger": "createI18nStore.setLocale → 同步通知全部 bind 订阅 → 各引用重取文案并写回节点",
+      "formula": "T_switch = N_refs × t_render",
+      "refs": 240,
+      "tRenderMs": 0.000354,
+      "formulaSwitchMs": 0.0851,
+      "setLocaleMedianMs": 0.1135,
+      "setLocaleSamplesMs": [
+        0.3908,
+        0.1115,
+        0.1155,
+        0.098,
+        0.2723,
+        0.107,
+        0.1003,
+        0.096,
+        0.1528,
+        0.1811
+      ],
+      "frequencyDecisionHighFrequency": "hot",
+      "frequencyDecisionLowFrequency": "restart",
+      "breakEvenSwitches": 2000
+    },
+    "layout": {
+      "rule": "中文设计宽 × expansionFactor(locale) 作为 min-width 预算；内容自适应增长；RTL 整体镜像且方向性图标翻转",
+      "englishExpansionRule": 1.3,
+      "measuredEnglishButtonRatio": 1.335,
+      "relativeErrorVsAnchor": 0.0269,
+      "within20pct": true,
+      "enTruncatedOldRule": 7,
+      "enTruncatedAdaptive": 0,
+      "arTruncatedAdaptive": 0,
+      "arDirection": "rtl",
+      "arIconBackFlip": true,
+      "settingsIconNotFlippedInAr": true,
+      "dateAnchorZhCN": "2026年12月2日",
+      "dateAnchorEnUS": "December 2, 2026"
+    },
+    "implementationChoice": {
+      "metrics": [
+        {
+          "id": "runtime-table",
+          "label": "A 运行时查表（全语言单包）",
+          "switchTimeMs": 0.08506495997309685,
+          "loadBytes": 5985
+        },
+        {
+          "id": "per-locale-build",
+          "label": "B 构建期每语言独立产物",
+          "switchTimeMs": 200.1169449599731,
+          "loadBytes": 1594
+        }
+      ],
+      "ranking": [
+        {
+          "id": "runtime-table",
+          "score": 0.4003
+        },
+        {
+          "id": "per-locale-build",
+          "score": 0.7065
+        }
+      ],
+      "pickedDefault": "runtime-table",
+      "pickedSizeFirst": "per-locale-build",
+      "runtimeBundleJsonBytes": 4982,
+      "artifactLoad": [
+        {
+          "locale": "zh-CN",
+          "artifactBytes": 911,
+          "parseMedianMs": 0.01048
+        },
+        {
+          "locale": "en",
+          "artifactBytes": 897,
+          "parseMedianMs": 0.0087
+        },
+        {
+          "locale": "de",
+          "artifactBytes": 1034,
+          "parseMedianMs": 0.00932
+        },
+        {
+          "locale": "fr",
+          "artifactBytes": 1028,
+          "parseMedianMs": 0.00882
+        },
+        {
+          "locale": "ar-SA",
+          "artifactBytes": 1216,
+          "parseMedianMs": 0.0103
+        }
+      ],
+      "comparison120Keys": {
+        "A_loadBytes": 12270,
+        "A_switchTimeMs": 0.0851,
+        "B_maxArtifactBytes": 3349,
+        "B_switchTimeMs": 200.15
+      }
+    },
+    "determinism": true
+  }
+}
