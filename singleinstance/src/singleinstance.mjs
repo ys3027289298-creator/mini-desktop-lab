@@ -33,3 +33,18 @@ export function drainUnique(queue) {
 export function activateAction(hasVisibleWindow) {
   return hasVisibleWindow ? 'focus' : 'restore_and_focus';
 }
+
+// 启动入口的总决策：把锁判定、参数转交、窗口激活串成一个动作。
+// 拿到锁才允许开窗；锁被持有说明应用已在运行，只能转交链接并激活旧窗口，
+// 绝不能再开一个实例（否则每点一次链接多一个窗口）
+export function launchDecision(lockResult, argv, queue, { hasVisibleWindow = true } = {}) {
+  if (lockResult?.ok) return { action: 'start', instance: lockResult.owner };
+  const f = forward(argv, queue);
+  if (!f.ok) return { action: 'reject', reason: f.reason };
+  return {
+    action: 'hand_off',
+    holder: lockResult?.holder ?? null,
+    forwarded: f.forwarded,
+    activate: activateAction(hasVisibleWindow),
+  };
+}

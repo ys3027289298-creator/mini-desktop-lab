@@ -1,7 +1,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { tryAcquire, forward, drainUnique, activateAction } from '../src/singleinstance.mjs';
+import { tryAcquire, forward, drainUnique, activateAction, launchDecision } from '../src/singleinstance.mjs';
 
 test('无锁可获取', () => {
   assert.equal(tryAcquire(null, { staleMs: 100, now: 0 }).ok, true);
@@ -40,4 +40,29 @@ test('有可见窗口只聚焦', () => {
 });
 test('无窗口要先恢复', () => {
   assert.equal(activateAction(false), 'restore_and_focus');
+});
+
+test('拿到锁才允许启动新实例', () => {
+  const r = launchDecision({ ok: true, owner: 1 }, ['myapp://x'], []);
+  assert.equal(r.action, 'start');
+});
+test('锁被占时转交链接且不开第二窗口', () => {
+  const q = [];
+  const r = launchDecision({ ok: false, holder: 9 }, ['myapp://open/doc/1'], q);
+  assert.equal(r.action, 'hand_off');
+  assert.equal(r.holder, 9);
+  assert.equal(r.forwarded, 1);
+  assert.deepEqual(q, ['myapp://open/doc/1']);
+});
+test('转交时激活已有窗口', () => {
+  const r = launchDecision({ ok: false, holder: 9 }, ['x'], [], { hasVisibleWindow: true });
+  assert.equal(r.activate, 'focus');
+});
+test('旧窗口不可见时先恢复再聚焦', () => {
+  const r = launchDecision({ ok: false, holder: 9 }, ['x'], [], { hasVisibleWindow: false });
+  assert.equal(r.activate, 'restore_and_focus');
+});
+test('非法参数在入口被拒，不进入转交队列', () => {
+  const r = launchDecision({ ok: false, holder: 9 }, 'x', []);
+  assert.equal(r.action, 'reject');
 });

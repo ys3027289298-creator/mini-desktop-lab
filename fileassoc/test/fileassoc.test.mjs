@@ -1,7 +1,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseArgs, createSingleInstance, safePath } from '../src/fileassoc.mjs';
+import { parseArgs, createSingleInstance, safePath, REGISTRATION_OPTIONS, rankRegistration, chooseRegistration } from '../src/fileassoc.mjs';
 
 test('解析文件参数', () => {
   assert.deepEqual(parseArgs(['/tmp/a.txt']).files, ['/tmp/a.txt']);
@@ -59,4 +59,38 @@ test('绝对路径在根内允许', () => {
 });
 test('空参返回 null', () => {
   assert.equal(safePath('', '/data'), null);
+});
+
+test('系统协议表的可达场景多于文件类型关联', () => {
+  const ranked = rankRegistration();
+  assert.equal(ranked[0].id, 'system-protocol');
+  assert.ok(ranked[0].reachCount > ranked[1].reachCount);
+});
+test('排序指标：先按可达场景数降序', () => {
+  const ranked = rankRegistration([
+    { id: 'a', reach: [1, 2], entries: 1 },
+    { id: 'b', reach: [1, 2, 3], entries: 4 },
+  ]);
+  assert.equal(ranked[0].id, 'b');
+});
+test('可达场景并列时按注册项数升序', () => {
+  const ranked = rankRegistration([
+    { id: 'a', reach: [1, 2], entries: 4 },
+    { id: 'b', reach: [1, 2], entries: 1 },
+  ]);
+  assert.equal(ranked[0].id, 'b');
+});
+test('选型结论选系统协议表并附两个指标', () => {
+  const c = chooseRegistration();
+  assert.equal(c.choose, 'system-protocol');
+  const proto = c.ranked.find((o) => o.id === 'system-protocol');
+  const assoc = c.ranked.find((o) => o.id === 'file-type-association');
+  assert.ok(proto.reachCount >= assoc.reachCount);
+  assert.ok(c.reason.includes('reach'));
+});
+test('两种方式的场景数与注册项数可直接核对', () => {
+  const map = Object.fromEntries(REGISTRATION_OPTIONS.map((o) => [o.id, o]));
+  assert.equal(map['system-protocol'].reach.length, 5);
+  assert.equal(map['file-type-association'].reach.length, 1);
+  assert.equal(map['system-protocol'].entries, 1);
 });
