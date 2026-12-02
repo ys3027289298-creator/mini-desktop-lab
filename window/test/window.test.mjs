@@ -26,6 +26,26 @@ test('屏幕没了回到主屏可见区', () => {
   const r = restoreBounds(saved, [{ x: 0, y: 0, w: 1920, h: 1080 }]);
   assert.ok(r.x + r.w <= 1920);
 });
+test('坐标落入不存在的区域时回退主屏居中', () => {
+  const saved = { x: 3000, y: 100, w: 400, h: 300 };
+  const r = restoreBounds(saved, [{ x: 0, y: 0, w: 1920, h: 1080 }]);
+  assert.deepEqual(r, { x: 760, y: 390, w: 400, h: 300 });
+});
+test('主屏带全局偏移时按偏移居中', () => {
+  const saved = { x: -5000, y: 0, w: 200, h: 200 };
+  const screens = [{ x: 1920, y: 0, w: 1920, h: 1080, primary: true }];
+  assert.deepEqual(restoreBounds(saved, screens), { x: 2780, y: 440, w: 200, h: 200 });
+});
+test('多屏下落在副屏的位置照常恢复', () => {
+  const saved = { x: 2000, y: 100, w: 400, h: 300 };
+  const screens = [{ x: 0, y: 0, w: 1920, h: 1080 }, { x: 1920, y: 0, w: 1920, h: 1080 }];
+  assert.deepEqual(restoreBounds(saved, screens), saved);
+});
+test('越界部分夹取时尊重屏幕全局偏移', () => {
+  const screen = { x: 1920, y: 0, w: 1920, h: 1080 };
+  const r = clampToScreen({ x: 3700, y: 0, w: 400, h: 300 }, screen);
+  assert.equal(r.x, 3440);
+});
 test('无屏幕返回 null', () => {
   assert.equal(restoreBounds({ x: 0, y: 0, w: 1, h: 1 }, []), null);
 });
