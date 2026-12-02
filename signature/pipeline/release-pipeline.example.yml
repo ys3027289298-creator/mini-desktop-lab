@@ -1,0 +1,46 @@
+# 独立准入闸门：单独 job，构建/签名 job 用 needs 依赖它 —— 无法从构建脚本内部绕过
+cert-admission:
+  runs-on: ubuntu-latest
+  steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-node@v4
+      with: { node-version: '20' }
+    - name: 校验证书剩余天数（阈值 30 天）
+      env:
+        SIGN_CERT_PEM: ${{ secrets.SIGN_CERT_PEM }}   # PFX 先 openssl pkcs12 导出 leaf+chain PEM
+      run: |
+        echo "$SIGN_CERT_PEM" > cert-chain.pem
+        node signature/src/admission-cli.mjs --chain cert-chain.pem --threshold-days 30 --json
+        # 退出码非 0 即终止整个流水线；同时触发告警（webhook/飞书）
+
+build-windows:
+  needs: cert-admission
+  runs-on: windows-latest
+  steps:
+    - run: node signature/src/admission-cli.mjs --cert sign-leaf.pem --threshold-days 30   # 第一道复核
+    - run: signtool sign /fd SHA256 /td SHA256 /tr http://timestamp.digicert.com /f ${{ secrets.PFX }} app.exe
+    - run: signtool verify /pa /all app.exe
+
+build-macos:
+  needs: cert-admission
+  runs-on: macos-latest
+  timeout-minutes: 360          # 公证可能数小时：job 超时 6h，内部轮询上限 4h，禁止 10 分钟短超时
+  steps:
+    - run: 'codesign --force --timestamp --options runtime --sign "Developer ID Application: <ORG> (<TEAMID>)" app.app'
+    - run: xcrun notarytool submit app.pkg --keychain-profile NOTARY_PROFILE --wait
+    - run: xcrun stapler staple app.pkg && xcrun stapler validate app.pkg
+    - run: spctl -a -vvv -t execute app.app
+
+build-linux:
+  needs: cert-admission
+  runs-on: ubuntu-latest
+  steps:
+    - run: sha256sum AppImage > SHA256SUMS
+    - run: gpg --batch --yes --detach-sign --armor --local-user RELEASE_KEY_ID AppImage
+    - run: gpg --verify AppImage.asc AppImage
+
+publish:
+  needs: [build-windows, build-macos, build-linux]
+  steps:
+    - run: 汇总三个平台的验签/公证回执，全部 success 才上传发布通道
+

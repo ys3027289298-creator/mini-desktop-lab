@@ -2,5 +2,9 @@
   "name": "mini-desktop-lab",
   "type": "module",
   "private": true,
-  "scripts": { "test": "node --test" }
+  "scripts": {
+    "test": "node --test",
+    "test:signature": "node --test signature/test/",
+    "bench:signature": "node signature/bench/bench-cert-placement.mjs && node signature/bench/bench-timestamp.mjs && node signature/bench/bench-platform.mjs"
+  }
 }
