@@ -1,0 +1,6 @@
+{
+  "name": "mini-desktop-lab",
+  "type": "module",
+  "private": true,
+  "scripts": { "test": "node --test" }
+}
