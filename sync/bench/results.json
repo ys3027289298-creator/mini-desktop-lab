@@ -1,0 +1,127 @@
+{
+  "generatedBy": "sync/bench/sim.mjs",
+  "params": {
+    "files": 20000,
+    "pEditA": 0.4,
+    "pEditB": 0.4,
+    "pSameContent": 0.05,
+    "pFail": 0.06,
+    "skewSeconds": 180,
+    "windowSeconds": 3600,
+    "pRename": 0.9,
+    "seed": 1
+  },
+  "counts": {
+    "files": 20000,
+    "falseSyncedOld": 1138,
+    "ackedNew": 18862,
+    "trueConflicts": 3120,
+    "falseConflicts": 146,
+    "mtimeWrong": 95,
+    "versionWrong": 0,
+    "versionMissed": 0,
+    "legacyDuplicates": 2840,
+    "recoveredDuplicates": 0
+  },
+  "rates": {
+    "falseSyncedRate": 0.0569,
+    "falseSyncedRateNew": 0,
+    "ackCoverage": 0.9431,
+    "trueConflictRate": 0.156,
+    "mtimeWrongRate": 0.030448717948717948,
+    "versionWrongRate": 0,
+    "versionMissedRate": 0,
+    "legacyDuplicatePerFile": 0.142
+  },
+  "model": {
+    "predictedMtimeWrongRate": 0.03250000004374967,
+    "measuredMtimeWrongRate": 0.030448717948717948,
+    "relativeError": 0.06311637206985855
+  },
+  "sensitivity": [
+    {
+      "skewSeconds": 60,
+      "windowSeconds": 3600,
+      "measuredMtimeWrongRate": 0.011217948717948718,
+      "closedForm": 0.011018518532638882,
+      "versionWrongRate": 0,
+      "trueConflictRate": 0.156
+    },
+    {
+      "skewSeconds": 180,
+      "windowSeconds": 3600,
+      "measuredMtimeWrongRate": 0.030448717948717948,
+      "closedForm": 0.03250000004374967,
+      "versionWrongRate": 0,
+      "trueConflictRate": 0.156
+    },
+    {
+      "skewSeconds": 300,
+      "windowSeconds": 86400,
+      "measuredMtimeWrongRate": 0.002564102564102564,
+      "closedForm": 0.0023107960419981827,
+      "versionWrongRate": 0,
+      "trueConflictRate": 0.156
+    }
+  ],
+  "strategies": [
+    {
+      "strategy": "version_explicit",
+      "silentLoss": 0,
+      "userNoticed": 0.156,
+      "wrongWinner": 0
+    },
+    {
+      "strategy": "last_wins",
+      "silentLoss": 0.156,
+      "userNoticed": 0,
+      "wrongWinner": 0.00475
+    },
+    {
+      "strategy": "first_wins",
+      "silentLoss": 0.156,
+      "userNoticed": 0,
+      "wrongWinner": 0.078
+    }
+  ],
+  "fingerprints": {
+    "base": "ab82afd4",
+    "replay": "ab82afd4",
+    "seed2": "7db1e60e"
+  },
+  "checks": [
+    {
+      "name": "replay_fingerprint_equal",
+      "ok": true
+    },
+    {
+      "name": "true_conflict_rate_matches_model",
+      "ok": true
+    },
+    {
+      "name": "false_synced_new_is_zero",
+      "ok": true
+    },
+    {
+      "name": "version_rule_no_error",
+      "ok": true
+    },
+    {
+      "name": "rename_no_extra_identity",
+      "ok": true
+    },
+    {
+      "name": "mtime_model_within_20pct",
+      "ok": true
+    },
+    {
+      "name": "strategy_choice_stable",
+      "ok": true
+    },
+    {
+      "name": "sensitivity_version_stable",
+      "ok": true
+    }
+  ],
+  "ok": true
+}
