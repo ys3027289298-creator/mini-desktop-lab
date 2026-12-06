@@ -1,0 +1,18 @@
+{
+  "appId": "mini-desktop",
+  "env": "production",
+  "configVersion": "baked-2026.12.07-prod-1",
+  "schemaVersion": 3,
+  "endpoints": {
+    "configCenter": "https://config-center.mini-desktop.example.com/v1",
+    "api": "https://api.mini-desktop.example.com",
+    "database": "db-prod.mini-desktop.example.com:5432"
+  },
+  "contact": {
+    "team": "桌面客户端平台组",
+    "email": "desktop-platform@support.example.com",
+    "url": "https://support.example.com/desktop",
+    "hours": "工作日 10:00–19:00"
+  },
+  "note": "示例文件使用 RFC 2606 保留 .example 域，不是真实环境；真实生产兜底配置由运维在打包流水线注入并通过 check-package-config 门禁。"
+}
