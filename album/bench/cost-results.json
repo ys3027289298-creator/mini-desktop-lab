@@ -1,0 +1,111 @@
+{
+  "assumptions": {
+    "activeUsersPerMonth": 20000,
+    "albumsPerUser": 4,
+    "imagesPerAlbum": 60,
+    "thumbViewsPerImageMonth": 30,
+    "fullViewsPerImageMonth": 6,
+    "thumbBytes": 163840,
+    "fullBytes": 3670016,
+    "refreshIntervalMs": 300000,
+    "listRefreshesPerActiveUserDay": 24,
+    "appEgressPricePerGiB": 0.08,
+    "cdnEgressPricePerGiB": 0.02,
+    "controlPlaneJsonBytesPerList": 12000
+  },
+  "traffic": {
+    "imageCount": 4800000,
+    "thumbRequests": 144000000,
+    "fullRequests": 28800000,
+    "imageRequests": 172800000,
+    "thumbBytes": 23592960000000,
+    "fullBytes": 105696460800000,
+    "imageBytes": 129289420800000,
+    "imageGiB": 120410.15625,
+    "imageTiB": 117.58804321289062,
+    "thumbGiB": 21972.65625,
+    "fullGiB": 98437.5,
+    "thumbTiB": 21.457672119140625,
+    "fullTiB": 96.13037109375,
+    "listRequestsMonth": 14400000,
+    "controlBytes": 172800000000,
+    "controlGiB": 160.9325408935547,
+    "averageImageQps": 66.66666666666667
+  },
+  "boundary": {
+    "signedDirect": {
+      "name": "签名直链（对象存储/CDN + HMAC）",
+      "bytePath": "客户端 -> CDN/对象存储（图片字节不经过应用服务器）",
+      "enforcementPoints": [
+        "列表接口在相册资源上做 ACL（请求者 ∈ 可访问名单），只给有权的人签发",
+        "签名服务持有 HMAC 密钥，签名覆盖图片/请求者/iat/exp/kid",
+        "CDN/对象存储边缘验签 + 校验过期（可选再校验请求者会话绑定）"
+      ],
+      "enforcementPointCount": 3,
+      "keyManagement": "需要密钥环与轮换（kid）、时钟同步；密钥泄露=可批量签链，靠轮换止损",
+      "revocation": "单条缩略图链在 TTL（=列表刷新周期，默认 5 分钟）内自然失效；密钥轮换可立即作废旧 kid；分享链接的撤回是独立的服务端状态",
+      "residualRisk": "有效期内的链本身是能力凭证，转发即可能被用；靠短 TTL + 请求者绑定 + 不长期公开 URL 控制",
+      "authzBypassSurface": "只有列表/签发面需要做资源鉴权，图片数据面不新增鉴权代码路径"
+    },
+    "proxy": {
+      "name": "全部走代理（应用服务器逐张转发）",
+      "bytePath": "客户端 -> 应用代理 -> 对象存储（每个图片字节都经过自有服务器）",
+      "enforcementPoints": [
+        "代理端点对每个图片请求校验会话与相册/图片权限（每次请求都过同一条鉴权链）",
+        "代理到存储用服务端凭据，存储不直接暴露"
+      ],
+      "enforcementPointCount": 2,
+      "keyManagement": "不需要把签名密钥分发到边缘；存储凭据只在服务端",
+      "revocation": "服务端状态即时生效（分享撤回、账号封禁、权限变更下一次请求就拦住）",
+      "residualRisk": "鉴权集中、语义最简单；但代理本身成为带宽/连接/内存瓶颈和 DoS 目标，流式转发还要处理背压",
+      "authzBypassSurface": "数据面每个请求都必须鉴权，一个漏判就是全量图片外泄；且鉴权结果难以在共享 CDN 缓存"
+    }
+  },
+  "roads": {
+    "signedDirect": {
+      "id": "signed-direct",
+      "name": "签名直链（对象存储/CDN + HMAC）",
+      "bytePath": "客户端 -> CDN/对象存储（图片字节不经过应用服务器）",
+      "enforcementPoints": [
+        "列表接口在相册资源上做 ACL（请求者 ∈ 可访问名单），只给有权的人签发",
+        "签名服务持有 HMAC 密钥，签名覆盖图片/请求者/iat/exp/kid",
+        "CDN/对象存储边缘验签 + 校验过期（可选再校验请求者会话绑定）"
+      ],
+      "enforcementPointCount": 3,
+      "keyManagement": "需要密钥环与轮换（kid）、时钟同步；密钥泄露=可批量签链，靠轮换止损",
+      "revocation": "单条缩略图链在 TTL（=列表刷新周期，默认 5 分钟）内自然失效；密钥轮换可立即作废旧 kid；分享链接的撤回是独立的服务端状态",
+      "residualRisk": "有效期内的链本身是能力凭证，转发即可能被用；靠短 TTL + 请求者绑定 + 不长期公开 URL 控制",
+      "authzBypassSurface": "只有列表/签发面需要做资源鉴权，图片数据面不新增鉴权代码路径",
+      "ownImageEgressGiB": 0,
+      "cdnImageEgressGiB": 120410.16,
+      "ownEgressCostUsdMonth": 12.87,
+      "cdnDeliveryCostUsdMonth": 2408.2,
+      "totalBandwidthCostUsdMonth": 2421.08,
+      "ownAppImageTrafficShare": 0
+    },
+    "proxy": {
+      "id": "proxy",
+      "name": "全部走代理（应用服务器逐张转发）",
+      "bytePath": "客户端 -> 应用代理 -> 对象存储（每个图片字节都经过自有服务器）",
+      "enforcementPoints": [
+        "代理端点对每个图片请求校验会话与相册/图片权限（每次请求都过同一条鉴权链）",
+        "代理到存储用服务端凭据，存储不直接暴露"
+      ],
+      "enforcementPointCount": 2,
+      "keyManagement": "不需要把签名密钥分发到边缘；存储凭据只在服务端",
+      "revocation": "服务端状态即时生效（分享撤回、账号封禁、权限变更下一次请求就拦住）",
+      "residualRisk": "鉴权集中、语义最简单；但代理本身成为带宽/连接/内存瓶颈和 DoS 目标，流式转发还要处理背压",
+      "authzBypassSurface": "数据面每个请求都必须鉴权，一个漏判就是全量图片外泄；且鉴权结果难以在共享 CDN 缓存",
+      "ownImageEgressGiB": 120410.16,
+      "cdnImageEgressGiB": 0,
+      "ownEgressCostUsdMonth": 9645.69,
+      "cdnDeliveryCostUsdMonth": 0,
+      "totalBandwidthCostUsdMonth": 9645.69,
+      "ownAppImageTrafficShare": 1
+    }
+  },
+  "decision": {
+    "chosen": "signed-direct",
+    "reason": "带宽：代理路线让约 117.6 TiB/月图片流量压在自有应用出口上，签名直链把图片字节全部卸到 CDN/对象存储，自有应用图片出口为 0；安全边界：两条路都能把鉴权做对（本模块的 ACL + 签名校验 + 撤回状态不依赖路线），签名直链的额外代价是密钥环管理，已由 kid 轮换覆盖；其残余风险（TTL 内链可转发）被“有效期=列表刷新周期（5 分钟）+ 请求者绑定”压到一个刷新周期内。代理路线保留为敏感相册/无密钥管理条件时的兜底通道。"
+  }
+}
