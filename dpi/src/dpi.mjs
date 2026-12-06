@@ -29,3 +29,40 @@ export function safeSize(logical, scale, { min = 1 } = {}) {
   const p = toPhysical(logical, scale);
   return { value: Math.max(min, p), clamped: p < min };
 }
+
+// 系统显示设置里的 DPI 是逻辑值，不是显示器真实的物理像素密度；
+// 除非用户手动校准过，否则系统不知道物理值，逻辑 DPI 只能当默认值
+export function physicalDpi(logicalDpi, calibration) {
+  if (!(logicalDpi > 0)) return 0;
+  if (!calibration || !(calibration.measuredMm > 0) || !(calibration.physicalMm > 0)) {
+    return logicalDpi;
+  }
+  // 屏幕上标称 measuredMm 的一段实际占了 physicalMm，真实密度按比例修正
+  return logicalDpi * (calibration.measuredMm / calibration.physicalMm);
+}
+
+// 校准误差：图上量到的长度减实物长度，再除以实物长度；负值表示画大了
+export function calibrationError(measuredMm, physicalMm) {
+  if (!(physicalMm > 0)) return null;
+  return (measuredMm - physicalMm) / physicalMm;
+}
+
+// 显示可调尺，用户拿实物比对后拖动，对齐时用标称长度和实物长度生成校准记录
+export function calibrate(nominalMm, physicalMm, { model, resolution } = {}) {
+  if (!(nominalMm > 0) || !(physicalMm > 0) || !model || !resolution) return null;
+  return {
+    measuredMm: nominalMm,
+    physicalMm,
+    key: displayKey(model, resolution),
+  };
+}
+
+// 校准结果按显示器型号加分辨率做键，同型号同分辨率共用一份
+export function displayKey(model, resolution) {
+  return `${model}|${resolution.width}x${resolution.height}`;
+}
+
+// 本机用户校准优先，没有再取随版本下发的默认值，都没有返回 null
+export function resolveCalibration(key, userCalibrations, shippedDefaults) {
+  return userCalibrations[key] ?? shippedDefaults[key] ?? null;
+}

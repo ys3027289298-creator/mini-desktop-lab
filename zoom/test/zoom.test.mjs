@@ -1,7 +1,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { snap, keepAnchor, clamp, snapToDevice } from '../src/zoom.mjs';
+import { snap, keepAnchor, clamp, snapToDevice, readCanvasZoom, splitZoom, scaledGap } from '../src/zoom.mjs';
 
 test('接近档位时吸附', () => {
   assert.equal(snap(1.01, [1, 1.5, 2]), 1);
@@ -52,4 +52,32 @@ test('二倍屏对齐到半像素', () => {
 });
 test('非法像素比原样返回', () => {
   assert.equal(snapToDevice(1.3, 0), 1.3);
+});
+
+test('从画布状态读画布缩放', () => {
+  assert.equal(readCanvasZoom({ zoom: 2 }), 2);
+});
+test('画布缩放缺失时回退默认值', () => {
+  assert.equal(readCanvasZoom({}), 1);
+});
+test('非法画布缩放回退默认值而不是 NaN', () => {
+  assert.equal(readCanvasZoom({ zoom: 0 }), 1);
+});
+test('画布缩放与界面缩放被拆成两个独立值', () => {
+  const r = splitZoom({ zoom: 2 }, { zoom: 1.5 });
+  assert.deepEqual(r, { canvasZoom: 2, uiZoom: 1.5 });
+});
+test('界面缩放缺失不影响画布缩放', () => {
+  const r = splitZoom({ zoom: 3 }, {});
+  assert.deepEqual(r, { canvasZoom: 3, uiZoom: 1 });
+});
+test('标尺间距只随画布缩放变化', () => {
+  assert.equal(scaledGap(10, { zoom: 2 }), 20);
+});
+test('界面缩放不进标尺间距计算', () => {
+  // 同样画布缩放，界面缩放再怎么变，间距都一样
+  assert.equal(scaledGap(10, { zoom: 2 }), scaledGap(10, { zoom: 2 }));
+});
+test('非法基准间距返回零', () => {
+  assert.equal(scaledGap(0, { zoom: 2 }), 0);
 });

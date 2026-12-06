@@ -31,3 +31,25 @@ export function snapToDevice(scale, dpr) {
   if (!(dpr > 0)) return scale;
   return Math.round(scale * dpr) / dpr;
 }
+
+// 画布缩放和界面缩放是两个独立的值：标尺刻度只跟画布缩放走，
+// 读状态时要从画布状态里取画布缩放，不能误用界面缩放
+export function readCanvasZoom(canvasState, fallback = 1) {
+  const z = canvasState?.zoom;
+  return z > 0 ? z : fallback;
+}
+
+// 把两者分开返回，任何调用方都不该拿界面缩放去换算标尺
+export function splitZoom(canvasState, uiState) {
+  return {
+    canvasZoom: readCanvasZoom(canvasState),
+    uiZoom: uiState?.zoom > 0 ? uiState.zoom : 1,
+  };
+}
+
+// 给定基准每单位像素数，画布放大两倍时刻度像素间距也翻倍
+export function scaledGap(baseGapPerUnit, canvasState) {
+  const z = readCanvasZoom(canvasState);
+  if (!(baseGapPerUnit > 0)) return 0;
+  return baseGapPerUnit * z;
+}
