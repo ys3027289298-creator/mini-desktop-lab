@@ -1,0 +1,543 @@
+{
+  "source": "menu/demo-positioning.mjs",
+  "summary": {
+    "scenarioCount": 24,
+    "mixedMeanOffset": 218.33333333333334,
+    "mixedTotalOverflow": 10300,
+    "judgeTotalOverflow": 465,
+    "adoptedTotalOverflow": 0,
+    "allLogicalTotalOverflow": 0,
+    "sameAsLogicalCount": 24,
+    "sizeErrorSum": 0
+  },
+  "rows": [
+    {
+      "screen": "100%",
+      "font": 1,
+      "cursor": "空旷处",
+      "total": 1,
+      "size": "200x160",
+      "mixedOffset": {
+        "x": 0,
+        "y": 0
+      },
+      "mixedOverflow": 0,
+      "judgeOverflow": 0,
+      "pos": {
+        "x": 400,
+        "y": 300
+      },
+      "dir": {
+        "horizontal": "right",
+        "vertical": "down"
+      },
+      "overflow": 0
+    },
+    {
+      "screen": "100%",
+      "font": 1,
+      "cursor": "靠右",
+      "total": 1,
+      "size": "200x160",
+      "mixedOffset": {
+        "x": 0,
+        "y": 0
+      },
+      "mixedOverflow": 100,
+      "judgeOverflow": 0,
+      "pos": {
+        "x": 1620,
+        "y": 300
+      },
+      "dir": {
+        "horizontal": "left",
+        "vertical": "down"
+      },
+      "overflow": 0
+    },
+    {
+      "screen": "100%",
+      "font": 1,
+      "cursor": "靠下",
+      "total": 1,
+      "size": "200x160",
+      "mixedOffset": {
+        "x": 0,
+        "y": 0
+      },
+      "mixedOverflow": 80,
+      "judgeOverflow": 0,
+      "pos": {
+        "x": 400,
+        "y": 840
+      },
+      "dir": {
+        "horizontal": "right",
+        "vertical": "up"
+      },
+      "overflow": 0
+    },
+    {
+      "screen": "100%",
+      "font": 1,
+      "cursor": "右下角",
+      "total": 1,
+      "size": "200x160",
+      "mixedOffset": {
+        "x": 0,
+        "y": 0
+      },
+      "mixedOverflow": 320,
+      "judgeOverflow": 0,
+      "pos": {
+        "x": 1700,
+        "y": 900
+      },
+      "dir": {
+        "horizontal": "left",
+        "vertical": "up"
+      },
+      "overflow": 0
+    },
+    {
+      "screen": "100%",
+      "font": 1,
+      "cursor": "临界右",
+      "total": 1,
+      "size": "200x160",
+      "mixedOffset": {
+        "x": 0,
+        "y": 0
+      },
+      "mixedOverflow": 0,
+      "judgeOverflow": 0,
+      "pos": {
+        "x": 1700,
+        "y": 300
+      },
+      "dir": {
+        "horizontal": "right",
+        "vertical": "down"
+      },
+      "overflow": 0
+    },
+    {
+      "screen": "100%",
+      "font": 1,
+      "cursor": "临界下",
+      "total": 1,
+      "size": "200x160",
+      "mixedOffset": {
+        "x": 0,
+        "y": 0
+      },
+      "mixedOverflow": 0,
+      "judgeOverflow": 0,
+      "pos": {
+        "x": 400,
+        "y": 900
+      },
+      "dir": {
+        "horizontal": "right",
+        "vertical": "down"
+      },
+      "overflow": 0
+    },
+    {
+      "screen": "100%",
+      "font": 1.25,
+      "cursor": "空旷处",
+      "total": 1.25,
+      "size": "250x200",
+      "mixedOffset": {
+        "x": 0,
+        "y": 0
+      },
+      "mixedOverflow": 0,
+      "judgeOverflow": 0,
+      "pos": {
+        "x": 400,
+        "y": 300
+      },
+      "dir": {
+        "horizontal": "right",
+        "vertical": "down"
+      },
+      "overflow": 0
+    },
+    {
+      "screen": "100%",
+      "font": 1.25,
+      "cursor": "靠右",
+      "total": 1.25,
+      "size": "250x200",
+      "mixedOffset": {
+        "x": 0,
+        "y": 0
+      },
+      "mixedOverflow": 100,
+      "judgeOverflow": 0,
+      "pos": {
+        "x": 1570,
+        "y": 300
+      },
+      "dir": {
+        "horizontal": "left",
+        "vertical": "down"
+      },
+      "overflow": 0
+    },
+    {
+      "screen": "100%",
+      "font": 1.25,
+      "cursor": "靠下",
+      "total": 1.25,
+      "size": "250x200",
+      "mixedOffset": {
+        "x": 0,
+        "y": 0
+      },
+      "mixedOverflow": 80,
+      "judgeOverflow": 0,
+      "pos": {
+        "x": 400,
+        "y": 800
+      },
+      "dir": {
+        "horizontal": "right",
+        "vertical": "up"
+      },
+      "overflow": 0
+    },
+    {
+      "screen": "100%",
+      "font": 1.25,
+      "cursor": "右下角",
+      "total": 1.25,
+      "size": "250x200",
+      "mixedOffset": {
+        "x": 0,
+        "y": 0
+      },
+      "mixedOverflow": 320,
+      "judgeOverflow": 0,
+      "pos": {
+        "x": 1650,
+        "y": 860
+      },
+      "dir": {
+        "horizontal": "left",
+        "vertical": "up"
+      },
+      "overflow": 0
+    },
+    {
+      "screen": "100%",
+      "font": 1.25,
+      "cursor": "临界右",
+      "total": 1.25,
+      "size": "250x200",
+      "mixedOffset": {
+        "x": 0,
+        "y": 0
+      },
+      "mixedOverflow": 0,
+      "judgeOverflow": 30,
+      "pos": {
+        "x": 1450,
+        "y": 300
+      },
+      "dir": {
+        "horizontal": "left",
+        "vertical": "down"
+      },
+      "overflow": 0
+    },
+    {
+      "screen": "100%",
+      "font": 1.25,
+      "cursor": "临界下",
+      "total": 1.25,
+      "size": "250x200",
+      "mixedOffset": {
+        "x": 0,
+        "y": 0
+      },
+      "mixedOverflow": 0,
+      "judgeOverflow": 20,
+      "pos": {
+        "x": 400,
+        "y": 700
+      },
+      "dir": {
+        "horizontal": "right",
+        "vertical": "up"
+      },
+      "overflow": 0
+    },
+    {
+      "screen": "150%",
+      "font": 1,
+      "cursor": "空旷处",
+      "total": 1.5,
+      "size": "300x240",
+      "mixedOffset": {
+        "x": 200,
+        "y": 150
+      },
+      "mixedOverflow": 0,
+      "judgeOverflow": 0,
+      "pos": {
+        "x": 400,
+        "y": 300
+      },
+      "dir": {
+        "horizontal": "right",
+        "vertical": "down"
+      },
+      "overflow": 0
+    },
+    {
+      "screen": "150%",
+      "font": 1,
+      "cursor": "靠右",
+      "total": 1.5,
+      "size": "300x240",
+      "mixedOffset": {
+        "x": 910,
+        "y": 150
+      },
+      "mixedOverflow": 1010,
+      "judgeOverflow": 0,
+      "pos": {
+        "x": 1520,
+        "y": 300
+      },
+      "dir": {
+        "horizontal": "left",
+        "vertical": "down"
+      },
+      "overflow": 0
+    },
+    {
+      "screen": "150%",
+      "font": 1,
+      "cursor": "靠下",
+      "total": 1.5,
+      "size": "300x240",
+      "mixedOffset": {
+        "x": 200,
+        "y": 500
+      },
+      "mixedOverflow": 580,
+      "judgeOverflow": 0,
+      "pos": {
+        "x": 400,
+        "y": 760
+      },
+      "dir": {
+        "horizontal": "right",
+        "vertical": "up"
+      },
+      "overflow": 0
+    },
+    {
+      "screen": "150%",
+      "font": 1,
+      "cursor": "右下角",
+      "total": 1.5,
+      "size": "300x240",
+      "mixedOffset": {
+        "x": 950,
+        "y": 530
+      },
+      "mixedOverflow": 1800,
+      "judgeOverflow": 0,
+      "pos": {
+        "x": 1600,
+        "y": 820
+      },
+      "dir": {
+        "horizontal": "left",
+        "vertical": "up"
+      },
+      "overflow": 0
+    },
+    {
+      "screen": "150%",
+      "font": 1,
+      "cursor": "临界右",
+      "total": 1.5,
+      "size": "300x240",
+      "mixedOffset": {
+        "x": 850,
+        "y": 150
+      },
+      "mixedOverflow": 830,
+      "judgeOverflow": 80,
+      "pos": {
+        "x": 1400,
+        "y": 300
+      },
+      "dir": {
+        "horizontal": "left",
+        "vertical": "down"
+      },
+      "overflow": 0
+    },
+    {
+      "screen": "150%",
+      "font": 1,
+      "cursor": "临界下",
+      "total": 1.5,
+      "size": "300x240",
+      "mixedOffset": {
+        "x": 200,
+        "y": 450
+      },
+      "mixedOverflow": 430,
+      "judgeOverflow": 60,
+      "pos": {
+        "x": 400,
+        "y": 660
+      },
+      "dir": {
+        "horizontal": "right",
+        "vertical": "up"
+      },
+      "overflow": 0
+    },
+    {
+      "screen": "150%",
+      "font": 1.25,
+      "cursor": "空旷处",
+      "total": 1.875,
+      "size": "375x300",
+      "mixedOffset": {
+        "x": 200,
+        "y": 150
+      },
+      "mixedOverflow": 0,
+      "judgeOverflow": 0,
+      "pos": {
+        "x": 400,
+        "y": 300
+      },
+      "dir": {
+        "horizontal": "right",
+        "vertical": "down"
+      },
+      "overflow": 0
+    },
+    {
+      "screen": "150%",
+      "font": 1.25,
+      "cursor": "靠右",
+      "total": 1.875,
+      "size": "375x300",
+      "mixedOffset": {
+        "x": 910,
+        "y": 150
+      },
+      "mixedOverflow": 1010,
+      "judgeOverflow": 0,
+      "pos": {
+        "x": 1445,
+        "y": 300
+      },
+      "dir": {
+        "horizontal": "left",
+        "vertical": "down"
+      },
+      "overflow": 0
+    },
+    {
+      "screen": "150%",
+      "font": 1.25,
+      "cursor": "靠下",
+      "total": 1.875,
+      "size": "375x300",
+      "mixedOffset": {
+        "x": 200,
+        "y": 500
+      },
+      "mixedOverflow": 580,
+      "judgeOverflow": 0,
+      "pos": {
+        "x": 400,
+        "y": 700
+      },
+      "dir": {
+        "horizontal": "right",
+        "vertical": "up"
+      },
+      "overflow": 0
+    },
+    {
+      "screen": "150%",
+      "font": 1.25,
+      "cursor": "右下角",
+      "total": 1.875,
+      "size": "375x300",
+      "mixedOffset": {
+        "x": 950,
+        "y": 530
+      },
+      "mixedOverflow": 1800,
+      "judgeOverflow": 0,
+      "pos": {
+        "x": 1525,
+        "y": 760
+      },
+      "dir": {
+        "horizontal": "left",
+        "vertical": "up"
+      },
+      "overflow": 0
+    },
+    {
+      "screen": "150%",
+      "font": 1.25,
+      "cursor": "临界右",
+      "total": 1.875,
+      "size": "375x300",
+      "mixedOffset": {
+        "x": 850,
+        "y": 150
+      },
+      "mixedOverflow": 830,
+      "judgeOverflow": 155,
+      "pos": {
+        "x": 1325,
+        "y": 300
+      },
+      "dir": {
+        "horizontal": "left",
+        "vertical": "down"
+      },
+      "overflow": 0
+    },
+    {
+      "screen": "150%",
+      "font": 1.25,
+      "cursor": "临界下",
+      "total": 1.875,
+      "size": "375x300",
+      "mixedOffset": {
+        "x": 200,
+        "y": 450
+      },
+      "mixedOverflow": 430,
+      "judgeOverflow": 120,
+      "pos": {
+        "x": 400,
+        "y": 600
+      },
+      "dir": {
+        "horizontal": "right",
+        "vertical": "up"
+      },
+      "overflow": 0
+    }
+  ]
+}
