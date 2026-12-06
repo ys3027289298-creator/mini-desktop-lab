@@ -1,0 +1,31 @@
+{
+  "schema": "system-reserved-hotkeys/v1",
+  "note": "系统保留的组合键清单。随操作系统版本变化，必须放在本地配置、启动时后台加载，不写死在代码里。条目可带 since/until（含端）与 note（提示里显示占用原因）。common 为所有平台共用，platforms 按平台分段；缺失的平台只取 common，绝不回退到别的平台。",
+  "common": [
+    { "combo": "Ctrl+Alt+Delete", "note": "安全注意序列" },
+    { "combo": "Ctrl+Shift+Escape", "note": "任务管理器" }
+  ],
+  "platforms": {
+    "win32": [
+      { "combo": "Win+L", "note": "锁屏" },
+      { "combo": "Win+D", "note": "显示桌面" },
+      { "combo": "Alt+Tab", "note": "任务切换" },
+      { "combo": "Win+Shift+S", "note": "截图" },
+      { "combo": "Win+Space", "note": "输入法切换", "since": "10.0" }
+    ],
+    "darwin": [
+      { "combo": "Cmd+Space", "note": "聚焦搜索" },
+      { "combo": "Cmd+Tab", "note": "应用切换" },
+      { "combo": "Cmd+Ctrl+Space", "note": "表情与符号面板" },
+      { "combo": "Ctrl+Space", "note": "输入法切换" },
+      { "combo": "Cmd+Shift+3", "note": "截图" }
+    ],
+    "linux": [
+      { "combo": "Ctrl+Alt+T", "note": "终端" },
+      { "combo": "Ctrl+Alt+F1", "note": "虚拟终端" },
+      { "combo": "Ctrl+Space", "note": "输入法切换" },
+      { "combo": "Super+L", "note": "锁屏" },
+      { "combo": "Ctrl+Alt+Shift+D", "until": "6.5", "note": "旧版桌面清空面板（版本已移除）" }
+    ]
+  }
+}

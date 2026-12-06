@@ -1,0 +1,30 @@
+{
+  "generatedAt": "2026-12-06T18:13:40.927Z",
+  "checksPassed": 24,
+  "checksFailed": 0,
+  "failures": [],
+  "conclusions": {
+    "registryUniqueness": "same canonical combo registered once; conflicts rejected with the occupying action named",
+    "systemReserved": {
+      "source": "artifacts/reserved-hotkeys.json",
+      "platformSegmented": true,
+      "versionAware": true,
+      "backgroundLoad": true
+    },
+    "rebindValidation": "live validation; save button shares the same check; conflict message names the other action",
+    "misTouchGuard": {
+      "destructive": "confirm",
+      "irreversible": "hold 800ms",
+      "unsafeSingleKey": "rejected"
+    },
+    "platform": {
+      "darwin": "Cmd",
+      "win32": "Ctrl",
+      "linux": "Ctrl",
+      "configSegmented": true
+    },
+    "accessibility": "menu/palette fallbacks; confirmation still enforced",
+    "scopeDecision": "global",
+    "deterministicReplay": true
+  }
+}
