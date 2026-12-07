@@ -1,0 +1,74 @@
+{
+  "seed": 20261208,
+  "trials": 20000,
+  "params": {
+    "disableProbability": 0.35,
+    "jitter": {
+      "minus": 0.08,
+      "stay": 0.84,
+      "plus": 0.08
+    },
+    "rememberedRow": 5,
+    "targetId": "delete",
+    "itemCount": 10
+  },
+  "strategies": {
+    "gray": {
+      "trials": 20000,
+      "hitRate": 0.8397,
+      "misclickRate": 0.1033,
+      "plainMisclickRate": 0.1033,
+      "misdeleteRate": 0,
+      "blockedRate": 0.0571,
+      "missRate": 0,
+      "inertRate": 0.0571,
+      "usability": 0.8905,
+      "correctionPerClick": 0.0571
+    },
+    "hide-disabled": {
+      "trials": 20000,
+      "hitRate": 0.1819,
+      "misclickRate": 0.7594,
+      "plainMisclickRate": 0.7051,
+      "misdeleteRate": 0.0543,
+      "blockedRate": 0,
+      "missRate": 0.0587,
+      "inertRate": 0.0587,
+      "usability": 0.1932,
+      "correctionPerClick": 0.0587
+    }
+  },
+  "exactMemory": {
+    "gray": {
+      "trials": 20000,
+      "hitRate": 1,
+      "misclickRate": 0,
+      "plainMisclickRate": 0,
+      "misdeleteRate": 0,
+      "blockedRate": 0,
+      "missRate": 0,
+      "inertRate": 0,
+      "usability": 1,
+      "correctionPerClick": 0
+    },
+    "hide-disabled": {
+      "trials": 20000,
+      "hitRate": 0.1793,
+      "misclickRate": 0.7687,
+      "plainMisclickRate": 0.717,
+      "misdeleteRate": 0.0518,
+      "blockedRate": 0,
+      "missRate": 0.052,
+      "inertRate": 0.052,
+      "usability": 0.1891,
+      "correctionPerClick": 0.052
+    }
+  },
+  "delta": {
+    "misclickRateImprovement": 0.6561,
+    "usabilityGain": 0.6973,
+    "misdeleteRateReduction": 0.0543,
+    "exactMisclickRateImprovement": 0.7687
+  },
+  "conclusion": "置灰保位在误点率与可用性两个口径上都优于隐藏禁用项"
+}
