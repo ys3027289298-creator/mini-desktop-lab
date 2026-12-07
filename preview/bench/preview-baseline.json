@@ -1,0 +1,127 @@
+{
+  "generatedAt": "2026-12-07T17:36:33.114Z",
+  "environment": {
+    "node": "v18.19.1",
+    "platform": "linux",
+    "arch": "x64",
+    "cpus": 16,
+    "totalMemoryBytes": 20971159552,
+    "hostname": "zz"
+  },
+  "configuration": {
+    "targetPlainBytes": 300000000,
+    "iterations": 11,
+    "gzipLevel": 6,
+    "firstScreenLines": 200,
+    "avgLineBytesAssumed": 200,
+    "estimatedBudgetBytes": 40000,
+    "compressedReadBytes": 8192,
+    "previewChunkBytes": 32768,
+    "encodingSampleBytes": 4096,
+    "fixtureDir": "/tmp/preview-bench"
+  },
+  "fixture": {
+    "plainBytes": 300000133,
+    "lines": 1466948,
+    "compressedBytes": 84631302
+  },
+  "correctness": {
+    "fullGunzipEqualsPlain": true,
+    "partialScreenEqualsFullFirst200": true,
+    "chunkRoundtripEqualsScreen": true,
+    "e2eLineCount": 200,
+    "e2eLinesOk": true
+  },
+  "rounds": {
+    "round0Naive": {
+      "fullDecompressMs": {
+        "runs": 5,
+        "minMs": 1659.195,
+        "medianMs": 1850.116,
+        "meanMs": 2373.607
+      },
+      "fullEncodingScanMs": {
+        "runs": 5,
+        "minMs": 276.604,
+        "medianMs": 396.702,
+        "meanMs": 514.726
+      },
+      "extractFirst200Ms": 1.1031,
+      "totalMedianMs": 2247.921,
+      "decompressShare": 0.823
+    },
+    "round1OnDemandDecompress": {
+      "readFirstScreenMs": {
+        "runs": 11,
+        "minMs": 1.347,
+        "medianMs": 1.694,
+        "meanMs": 2.062
+      },
+      "representative": {
+        "screenBytes": 40899,
+        "lineCount": 200,
+        "feeds": 2,
+        "compressedBytesFed": 16384,
+        "decompressedBytesProduced": 54792,
+        "compressedFedRatioOfFile": 0.000194,
+        "decompressedRatioOfPlain": 0.00018264,
+        "screenRatioOfPlain": 0.00013633
+      }
+    },
+    "round2SegmentedEncoding": {
+      "detection": {
+        "encoding": "utf-8",
+        "source": "utf8-validity",
+        "confidence": 0.99
+      },
+      "sampleBytes": 4096,
+      "perCallMs": 0.01271,
+      "fullScanMedianMs": 396.702,
+      "scanBytesReduction": 0.999986,
+      "e2eDetectMedianMs": 0.042
+    },
+    "round3ChunkAlignment": {
+      "chunkMs": 0.5392,
+      "sharedChunkBytes": 32768,
+      "wireChunkCount": 2,
+      "matched": {
+        "misalignedBoundaries": 0,
+        "aligned": true
+      },
+      "mismatch32kServer4kRender": {
+        "renderBlocks": 10,
+        "misalignedBoundaries": 8
+      },
+      "e2eWireChunkCount": 2
+    },
+    "endToEndOptimized": {
+      "totalMs": {
+        "runs": 11,
+        "minMs": 1.483,
+        "medianMs": 1.743,
+        "meanMs": 2.039
+      },
+      "decompressMedianMs": 1.221,
+      "detectMedianMs": 0.042,
+      "decompressShare": 0.7005
+    }
+  },
+  "comparison": {
+    "naiveTotalMedianMs": 2247.921,
+    "optimizedTotalMedianMs": 1.743,
+    "speedupMedianRatio": 1289.69,
+    "naiveDecompressShare": 0.823,
+    "optimizedDecompressShare": 0.7005
+  },
+  "storyFigures": {
+    "note": "来自用户反馈叙述中原始剖析环境的数字，仅作问题规模与优化目标的背景，未在本机复测。",
+    "firstScreenLines": 200,
+    "approxFirstScreenBytes": 40000,
+    "flatTopDecompressShareBefore": 0.42,
+    "decompressShareAfterOnDemand": 0.03,
+    "totalMsBefore": 1200,
+    "totalMsAfterThreeRounds": 40,
+    "rounds": 3,
+    "method": "每轮在火焰图上取当前最高的厚平顶（重复劳动），改完再看下一块。"
+  }
+}
