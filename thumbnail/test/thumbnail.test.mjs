@@ -39,3 +39,31 @@ test('超过次数放弃', () => {
 test('重试延迟递增', () => {
   assert.ok(retryPolicy(1).delayMs > retryPolicy(0).delayMs);
 });
+
+import { windowCacheKey, createThumbCache } from '../src/thumbnail.mjs';
+
+test('窗口缓存键随内容版本变', () => {
+  assert.notEqual(windowCacheKey('w1', 1), windowCacheKey('w1', 2));
+});
+test('内容没变可复用缓存', () => {
+  assert.equal(windowCacheKey('w1', 1), windowCacheKey('w1', 1));
+});
+test('满了按最近最少使用淘汰', () => {
+  const c = createThumbCache({ maxEntries: 2 });
+  c.set('a', 1); c.set('b', 2);
+  c.get('a');
+  c.set('c', 3);
+  assert.equal(c.peek('b'), null);
+  assert.deepEqual(c.keys(), ['a', 'c']);
+});
+test('淘汰时没有重复计数', () => {
+  const c = createThumbCache({ maxEntries: 2 });
+  c.set('a', 1); c.set('b', 2); c.set('b', 3);
+  assert.equal(c.size, 2);
+});
+test('命中返回最新值', () => {
+  const c = createThumbCache({ maxEntries: 1 });
+  c.set('a', 1);
+  assert.equal(c.get('a'), 1);
+  assert.equal(c.get('missing'), null);
+});
